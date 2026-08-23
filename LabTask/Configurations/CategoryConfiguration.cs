@@ -1,6 +1,4 @@
-﻿using FirstApi.Models;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿
 
 namespace FirstApi.DAL.Configurations
 {

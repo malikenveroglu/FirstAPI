@@ -1,4 +1,5 @@
 using FirstApi.DAL;
+using FirstApi.Services.Implementations;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 
@@ -14,11 +15,14 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+    
 builder.Services.AddDbContext<AppDbContext>(opt =>
 {
     opt.UseSqlServer(builder.Configuration.GetConnectionString("Default"));
 });
+
+builder.Services.AddScoped<IDb>(sp => sp.GetRequiredService<AppDbContext>());
+builder.Services.AddScoped<CategoryService> ();
 
 var app = builder.Build();
 

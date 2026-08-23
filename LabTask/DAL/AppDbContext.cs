@@ -1,9 +1,8 @@
-﻿using FirstApi.Models;
-using Microsoft.EntityFrameworkCore;
+﻿
 
 namespace FirstApi.DAL
 {
-    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+    public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IDb
     {
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
