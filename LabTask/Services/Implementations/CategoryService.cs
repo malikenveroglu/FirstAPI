@@ -1,4 +1,6 @@
 ﻿
+using FirstApi.Utilities.Exceptions;
+
 namespace FirstApi.Services.Implementations
 {
     public class CategoryService
@@ -37,6 +39,10 @@ namespace FirstApi.Services.Implementations
 
         public async Task CreateAsync(PostCategoryDTO categoryDTO)
         {
+            bool result = await _context.Categories.AnyAsync(c => c.Name == categoryDTO.Name);
+
+            if (result) throw new CategoryAlreadyExistException(categoryDTO.Name);
+
             Category category = new Category
             {
                 Name = categoryDTO.Name
@@ -48,6 +54,10 @@ namespace FirstApi.Services.Implementations
 
         public async Task UpdateAsync(int? id, PutCategoryDTO categoryDTO)
         {
+            bool result = await _context.Categories.AnyAsync(c => c.Name == categoryDTO.Name && c.Id != id);
+
+            if (result) throw new CategoryAlreadyExistException(categoryDTO.Name);
+
             Category existed = await _getCategoryAsync(id);
 
             existed.Name = categoryDTO.Name;
@@ -67,9 +77,9 @@ namespace FirstApi.Services.Implementations
         {
             if (id is null || id < 1) throw new Exception("Bad Request");
 
-            Category? category = await _context.Categories.Include(c => c.Products).FirstOrDefaultAsync(c => c.Id == id);
-
-            if (category is null) throw new Exception("Not Found");
+            Category? category = await _context.Categories
+                .Include(c => c.Products)
+                .FirstOrDefaultAsync(c => c.Id == id) ?? throw new NotFoundException(nameof(Category), id);
 
             return category;
         }
