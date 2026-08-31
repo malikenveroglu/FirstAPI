@@ -26,22 +26,22 @@ namespace FirstApi.Controllers
         [HttpGet ("{id}")]
         public async Task<IActionResult> Get(int? id)
         {
-            GetCategoryDTO categoryDTO;
+            GetCategoryDTO categoryDTO = await _categoryService.GetByIdAsync(id);
 
-            try
-            {
-                categoryDTO = await _categoryService.GetByIdAsync (id);  
-            }
-            catch (Utilities.Exceptions.ApplicationException e)
-            {
-                ErrorResponse error = new(e.ErrorCode, e.StatusCode, e.Message);
-                return StatusCode(StatusCodes.Status404NotFound, error);
-            }
-            catch (Exception)
-            {
-                ErrorResponse error = new("INTERNAL_SERVER_ERROR", 500, "INTERNAL SERVER ERROR");
-                return StatusCode(StatusCodes.Status500InternalServerError, error);
-            }
+            //try
+            //{
+            //    categoryDTO = await _categoryService.GetByIdAsync (id);  
+            //}
+            //catch (Utilities.Exceptions.ApplicationException e)
+            //{
+            //    ErrorResponse error = new(e.ErrorCode, e.StatusCode, e.Message);
+            //    return StatusCode(StatusCodes.Status404NotFound, error);
+            //}
+            //catch (Exception)
+            //{
+            //    ErrorResponse error = new("INTERNAL_SERVER_ERROR", 500, "INTERNAL SERVER ERROR");
+            //    return StatusCode(StatusCodes.Status500InternalServerError, error);
+            //}
 
             return Ok(categoryDTO);
 
